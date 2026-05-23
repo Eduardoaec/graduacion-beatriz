@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congratulations Graduate</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  background:radial-gradient(circle at top,#2b1055 0%,#120024 45%,#05010d 100%);
+  color:#fff;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  overflow-y:auto;
+  overflow-x:hidden;
+  position:relative;
+}
+h1{
+  font-size:clamp(2.5rem,8vw,5.5rem);
+  margin:10px 0;
+  color:#fff;
+  text-transform:uppercase;
+  text-shadow:
+    0 0 5px #ff00de,
+    0 0 10px #ff00de,
+    0 0 20px #ff00de,
+    0 0 40px #ff00de,
+    0 0 80px #ff00de;
+  animation:glow 1.4s infinite alternate;
+  z-index:2;
+}
+h2{
+  margin:6px 0 15px;
+  color:#7df9ff;
+  text-shadow:
+    0 0 5px #7df9ff,
+    0 0 10px #7df9ff,
+    0 0 20px #7df9ff,
+    0 0 40px #7df9ff;
+  z-index:2;
+}
+@keyframes glow{
+  from{
+    text-shadow:
+      0 0 5px #ff00de,
+      0 0 10px #ff00de,
+      0 0 20px #ff00de,
+      0 0 40px #ff00de;
+  }
+  to{
+    text-shadow:
+      0 0 10px #ff00de,
+      0 0 20px #ff00de,
+      0 0 40px #ff00de,
+      0 0 80px #ff00de,
+      0 0 120px #ff00de;
+  }
+}
+.photo-box{
+  position:relative;
+  z-index:2;
+  padding:8px;
+  border-radius:28px;
+  background:linear-gradient(45deg,#ff00de,#00ffff,#ffe600,#ff6a00,#ff00de);
+  background-size:300% 300%;
+  animation:borderMove 4s linear infinite;
+  box-shadow:0 0 35px rgba(255,0,222,.65);
+}
+@keyframes borderMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+img{
+  width:min(320px,80vw);
+  display:block;
+  border-radius:22px;
+  animation:zoomPhoto 4s ease-in-out infinite;
+}
+@keyframes zoomPhoto{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+p{
+  max-width:700px;
+  padding:18px 22px;
+  margin:14px 0 8px;
+  z-index:2;
+  background:rgba(255,255,255,.08);
+  border-radius:18px;
+  backdrop-filter:blur(6px);
+}
+.buttons{
+  z-index:2;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:10px;
+}
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:999px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  color:white;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+button:hover{
+  transform:scale(1.06);
+  box-shadow:0 0 20px rgba(255,255,255,.3);
+}
+.btn1{background:linear-gradient(45deg,#ff00de,#ff7a00)}
+.btn3{background:linear-gradient(45deg,#ff4d6d,#ffd166)}
+#sorpresa{
+  display:none;
+  margin-top:16px;
+  font-size:20px;
+  color:#ffe082;
+  text-shadow:0 0 8px #ffeb3b;
+  z-index:2;
+}
+.star{
+  position:fixed;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 8px white;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.3;transform:scale(1)}
+  to{opacity:1;transform:scale(1.8)}
+}
+.balloon{
+  position:fixed;
+  bottom:-120px;
+  width:60px;
+  height:80px;
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  opacity:.9;
+}
+.balloon::after{
+  content:"";
+  position:absolute;
+  width:2px;
+  height:70px;
+  background:white;
+  left:50%;
+  top:80px;
+  transform:translateX(-50%);
+}
+@keyframes floatUp{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-120vh)}
+}
+.confetti{
+  position:fixed;
+  width:10px;
+  height:16px;
+  top:-20px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg)}
+  100%{transform:translateY(110vh) rotate(720deg)}
+}
+.firework{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 0 10px white;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  0%{transform:translate(0,0);opacity:1}
+  100%{transform:translate(var(--x),var(--y));opacity:0}
+}
+.heart{
+  position:fixed;
+  bottom:-30px;
+  font-size:22px;
+  animation:heartUp linear forwards;
+  pointer-events:none;
+}
+@keyframes heartUp{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  100%{transform:translateY(-110vh) scale(1.5);opacity:0}
+}
+.party-text{
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:clamp(1rem,3vw,1.4rem);
+  color:#fff176;
+  text-shadow:0 0 10px #fff176;
+  z-index:2;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(-6px)}
+}
+audio{display:none}
+
+/* Big graduation decoration */
+.graduation-decoration{
+  margin-top:10px;
+  margin-bottom:14px;
+  z-index:2;
+}
+.cap-wrapper{
+  position:relative;
+  width:min(260px,70vw);
+  height:160px;
+  margin:0 auto;
+}
+.cap-top{
+  position:absolute;
+  top:15px;
+  left:50%;
+  transform:translateX(-50%) skewX(-10deg);
+  width:100%;
+  height:40px;
+  background:linear-gradient(90deg,#1f1f2e,#3c3c5e);
+  border-radius:8px;
+  box-shadow:0 8px 18px rgba(0,0,0,.8);
+}
+.cap-base{
+  position:absolute;
+  top:50px;
+  left:50%;
+  transform:translateX(-50%);
+  width:120px;
+  height:55px;
+  background:linear-gradient(180deg,#141422,#262640);
+  border-radius:0 0 10px 10px;
+  box-shadow:0 10px 20px rgba(0,0,0,.8);
+}
+.tassel-string{
+  position:absolute;
+  top:40px;
+  left:50%;
+  width:3px;
+  height:55px;
+  background:#fdd835;
+  box-shadow:0 0 10px rgba(253,216,53,.9);
+}
+.tassel-knot{
+  position:absolute;
+  top:38px;
+  left:calc(50% - 6px);
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#ffeb3b;
+  box-shadow:0 0 15px rgba(255,235,59,1);
+}
+.tassel-end{
+  position:absolute;
+  top:90px;
+  left:50%;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:radial-gradient(circle,#ffecb3 0%,#ffc107 60%,#ff9800 100%);
+  transform:translateX(12px);
+  box-shadow:0 0 14px rgba(255,193,7,1);
+}
+.diploma{
+  position:absolute;
+  bottom:8px;
+  right:-6px;
+  width:130px;
+  height:26px;
+  background:linear-gradient(90deg,#fafafa,#e0e0e0);
+  border-radius:20px;
+  box-shadow:0 4px 10px rgba(0,0,0,.7);
+}
+.diploma::before{
+  content:"";
+  position:absolute;
+  right:-10px;
+  top:4px;
+  width:26px;
+  height:18px;
+  border-radius:0 18px 18px 0;
+  background:linear-gradient(90deg,#e0e0e0,#bdbdbd);
+}
+.ribbon{
+  position:absolute;
+  left:52%;
+  top:-4px;
+  width:18px;
+  height:34px;
+  background:linear-gradient(180deg,#e91e63,#ff4081);
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(233,30,99,.9);
+}
+.ribbon::after{
+  content:"";
+  position:absolute;
+  bottom:-10px;
+  left:2px;
+  width:14px;
+  height:14px;
+  background:linear-gradient(180deg,#c2185b,#ad1457);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.grad-stars{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.grad-star{
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:#fff59d;
+  border-radius:50%;
+  box-shadow:0 0 12px rgba(255,245,157,1);
+}
+.grad-star:nth-child(1){top:8px;left:14px;}
+.grad-star:nth-child(2){top:0;right:36px;}
+.grad-star:nth-child(3){bottom:10px;left:22px;}
+.grad-star:nth-child(4){bottom:4px;right:10px;}
+</style>
+</head>
+<body>
+
+<div class="party-text">🎉 Congratulations Graduate 🎉</div>
+
+<h1>CONGRATULATIONS GRADUATE</h1>
+<h2>Beatriz Bugatti</h2>
+
+<div class="graduation-decoration">
+  <div class="cap-wrapper">
+    <div class="cap-top"></div>
+    <div class="cap-base"></div>
+    <div class="tassel-string"></div>
+    <div class="tassel-knot"></div>
+    <div class="tassel-end"></div>
+    <div class="diploma">
+      <div class="ribbon"></div>
+    </div>
+    <div class="grad-stars">
+      <div class="grad-star"></div>
+      <div class="grad-star"></div>
+      <div class="grad-star"></div>
+      <div class="grad-star"></div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-box">
+  <img src="beatriz.jpeg" alt="photo of Beatriz">
+</div>
+
+<p>
+I wish you a future full of success, new challenges, and many achievements.
+Congratulations on your graduation! 🎓🎉
+</p>
+
+<div class="buttons">
+  <button class="btn1" onclick="mostrarSorpresa()">Surprise message</button>
+  <button class="btn3" onclick="fireworks()">More party</button>
+</div>
+
+<div id="sorpresa">
+  Beatriz, you are an amazing person and your effort has brought you this far. 💖<br>
+  May this be only the beginning of many successes and fulfilled dreams. ✨
+</div>
+
+<script>
+const colors=["#ff4d6d","#ffd166","#06d6a0","#00bbf9","#c77dff","#ffffff","#ff00de","#ff8fab"];
+
+for(let i=0;i<90;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(Math.random()*2+1)+"s";
+  document.body.appendChild(s);
+}
+
+for(let i=0;i<14;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.style.left=Math.random()*100+"vw";
+  b.style.background=colors[Math.floor(Math.random()*colors.length)];
+  b.style.animationDuration=(Math.random()*5+7)+"s";
+  b.style.animationDelay=(Math.random()*4)+"s";
+  document.body.appendChild(b);
+}
+
+function crearConfeti(cantidad=60){
+  for(let i=0;i<cantidad;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(Math.random()*3+3)+"s";
+    c.style.animationDelay=(Math.random()*2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),7000);
+  }
+}
+crearConfeti(120);
+
+function fireworks(){
+  for(let round=0;round<3;round++){
+    setTimeout(()=>{
+      let centerX=Math.random()*window.innerWidth;
+      let centerY=Math.random()*(window.innerHeight*0.5)+40;
+      for(let i=0;i<24;i++){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.left=centerX+"px";
+        f.style.top=centerY+"px";
+        f.style.background=colors[Math.floor(Math.random()*colors.length)];
+        let angle=(Math.PI*2*i)/24;
+        let distance=Math.random()*80+40;
+        f.style.setProperty("--x",Math.cos(angle)*distance+"px");
+        f.style.setProperty("--y",Math.sin(angle)*distance+"px");
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+      }
+    },round*350);
+  }
+}
+setInterval(fireworks,2500);
+
+function crearCorazon(){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=Math.random()>0.5?"💖":"💜";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(crearCorazon,800);
+
+function mostrarSorpresa(){
+  document.getElementById("sorpresa").style.display="block";
+  crearConfeti(60);
+  fireworks();
+}
+</script>
+
+</body>
+</html>
